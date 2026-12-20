@@ -215,6 +215,12 @@ npm run lint:demos
 
 ---
 
+## More Zero-Dep Agent Tools by `cltstl543`
+
+- **[TokenGuard](https://github.com/cltstl543/tokenguard)** — Stop burning AI coding tokens on invisible repo bloat (Context-Bloat X-Ray + 100% offline multi-agent spend auditor + 1-command `.claudeignore`/`.cursorignore` diet + native stdio MCP server).
+
+---
+
 ## Contributing & License
 
 Pull requests for new WCAG-verified design systems and anti-slop linter rules are warmly welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).

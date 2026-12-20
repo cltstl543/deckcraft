@@ -118,7 +118,13 @@ $ node bin/deckcraft.js lint docs/demos/keynote-noir.html --min-score 95
 
 ---
 
-## 运行测试与开源协议
+## 同系列零依赖 Agent 开源工具（by `cltstl543`）
+
+- **[TokenGuard](https://github.com/cltstl543/tokenguard)** — 零依赖仓库上下文 X 光扫描、多 Agent 离线账单审计、一键 `.claudeignore`/`.cursorignore` 瘦身器与原生 Stdio MCP Server。
+
+---
+
+## 测试与开源协议
 
 零外部依赖，直接用 Node.js 原生测试运行器验证：
 
