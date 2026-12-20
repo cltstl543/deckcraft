@@ -1,0 +1,57 @@
+{
+  "name": "deckcraft",
+  "version": "1.0.0",
+  "description": "Turn prompts or Markdown into keynote-grade interactive HTML decks — zero AI slop. 12 curated design systems, anti-slop craft linter, single-file export & universal Agent Skill.",
+  "type": "module",
+  "bin": {
+    "deckcraft": "./bin/deckcraft.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./themes": "./src/themes.js",
+    "./parser": "./src/parser.js",
+    "./renderer": "./src/renderer.js",
+    "./linter": "./src/linter.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    ".claude-plugin",
+    "examples",
+    "README.md",
+    "README_CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build:demos": "node bin/deckcraft.js showcase --out docs/demos",
+    "lint:demos": "node bin/deckcraft.js lint docs/demos/keynote-noir.html --min-score 90"
+  },
+  "keywords": [
+    "presentations",
+    "slides",
+    "html-slides",
+    "markdown-slides",
+    "agent-skill",
+    "claude-code",
+    "cursor",
+    "codex",
+    "antigravity",
+    "design-system",
+    "anti-slop",
+    "keynote",
+    "pitch-deck"
+  ],
+  "author": "cltstl543",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cltstl543/deckcraft.git"
+  },
+  "homepage": "https://cltstl543.github.io/deckcraft/"
+}

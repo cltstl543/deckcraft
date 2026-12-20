@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "DeckCraft: Keynote-Grade Interactive HTML Presentations & Anti-Slop Agent Skill"
+message: "If you use DeckCraft in talks, papers, or agent workflows, feel free to cite it."
+type: software
+authors:
+  - alias: "cltstl543"
+repository-code: "https://github.com/cltstl543/deckcraft"
+url: "https://cltstl543.github.io/deckcraft/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-20"

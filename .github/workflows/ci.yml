@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Run test suite
+        run: npm test
+      - name: Build showcase demos & audit Craft Score
+        run: |
+          npm run build:demos
+          node bin/deckcraft.js lint docs/demos/keynote-noir.html --min-score 95
+          node bin/deckcraft.js lint docs/demos/swiss-editorial.html --min-score 95
+          node bin/deckcraft.js lint docs/demos/terminal-craft.html --min-score 95

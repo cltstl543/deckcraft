@@ -1,0 +1,14 @@
+{
+  "name": "deckcraft",
+  "version": "1.0.0",
+  "description": "Craft keynote-grade interactive HTML presentations with 12 design systems and an automated anti-slop linter.",
+  "author": {
+    "name": "cltstl543",
+    "url": "https://github.com/cltstl543"
+  },
+  "repository": "https://github.com/cltstl543/deckcraft",
+  "license": "MIT",
+  "skills": [
+    "./skills/deckcraft"
+  ]
+}
