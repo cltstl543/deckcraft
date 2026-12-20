@@ -21,10 +21,11 @@ import {
   renderDeckHtml,
   lintDeckHtml,
   installSkill,
+  createLiveDeckServer,
 } from '../src/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PKG_VERSION = '1.0.0';
+const PKG_VERSION = '1.1.0';
 
 function parseArgs(argv) {
   const positionals = [];
@@ -41,7 +42,7 @@ function parseArgs(argv) {
         i++;
       }
     } else if (arg.startsWith('-') && arg.length === 2) {
-      const shortMap = { t: 'theme', o: 'out', h: 'help', v: 'version' };
+      const shortMap = { t: 'theme', o: 'out', p: 'port', h: 'help', v: 'version' };
       const key = shortMap[arg[1]] || arg[1];
       const next = argv[i + 1];
       if (!next || next.startsWith('-')) {
@@ -63,6 +64,7 @@ DeckCraft v${PKG_VERSION} — Keynote-grade interactive HTML decks, zero AI slop
 
 Usage:
   deckcraft build <input.md> [-t <theme>] [-o <output.html>]
+  deckcraft serve <input.md> [-t <theme>] [-p <port>]
   deckcraft init [file.md] [-t <theme>]
   deckcraft lint <deck.html> [--min-score <n>] [--json]
   deckcraft themes [--json]
@@ -287,6 +289,21 @@ function cmdShowcase(flags) {
   return 0;
 }
 
+function cmdServe(args, flags) {
+  const inputFile = args[0];
+  if (!inputFile) {
+    console.error('Error: Missing input Markdown file. Example: deckcraft serve pitch.md');
+    return 1;
+  }
+  const port = Number(flags.port || 4173);
+  const server = createLiveDeckServer(inputFile, { theme: flags.theme });
+  server.listen(port, '127.0.0.1', () => {
+    console.log(`DeckCraft live preview running at http://127.0.0.1:${port}/`);
+    console.log(`Watching ${path.resolve(inputFile)} for edits (Ctrl+C to stop)...`);
+  });
+  return 0;
+}
+
 function main() {
   const { command, args, flags } = parseArgs(process.argv.slice(2));
   if (flags.version || command === 'version') {
@@ -306,6 +323,8 @@ function main() {
         return cmdInit(args, flags);
       case 'build':
         return cmdBuild(args, flags);
+      case 'serve':
+        return cmdServe(args, flags);
       case 'lint':
         return cmdLint(args, flags);
       case 'install':

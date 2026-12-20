@@ -36,32 +36,39 @@ Ask any AI coding assistant to build a slide deck and you usually get the exact 
 
 ---
 
-## Quickstart (30 Seconds)
+## Quickstart (One Line — Zero Clone Needed)
 
-### Option A: Use as an Agent Skill (Claude Code / Cursor / Codex / Antigravity / Gemini CLI)
+### Option A: Claude Code Native Plugin (1 Command)
 
 ```bash
-git clone https://github.com/cltstl543/deckcraft.git
-cd deckcraft
-
-# Install into all supported coding agents at once (or pick: claude, cursor, codex, antigravity, gemini, project)
-node bin/deckcraft.js install --target all
+claude plugin install deckcraft --marketplace cltstl543/deckcraft
 ```
 
-Then just ask your agent:
+### Option B: Universal 1-Line Installer (Claude Code · Cursor · Codex · Antigravity · Gemini CLI)
+
+```bash
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/cltstl543/deckcraft/main/install.sh | sh
+
+# Windows PowerShell
+irm https://raw.githubusercontent.com/cltstl543/deckcraft/main/install.ps1 | iex
+```
+
+Then ask your coding agent:
 > *"Use the `deckcraft` skill to turn my architecture RFC into a 10-slide `swiss-editorial` deck and lint it until Craft Score >= 95."*
 
-### Option B: Use the CLI Directly
+### Option C: Direct CLI & Live-Reload Preview Server
 
 ```bash
 # Scaffold a starter Markdown presentation
-node bin/deckcraft.js init pitch.md --theme keynote-noir
+node ~/.deckcraft/bin/deckcraft.js init pitch.md --theme keynote-noir
 
-# Compile into a single offline interactive HTML file
-node bin/deckcraft.js build pitch.md -t keynote-noir -o pitch.html
+# Live-reload preview in your browser as you edit Markdown
+node ~/.deckcraft/bin/deckcraft.js serve pitch.md --theme swiss-editorial
 
-# Audit any HTML deck for AI slop (supports --json and --min-score for CI / agents)
-node bin/deckcraft.js lint pitch.html --min-score 95
+# Compile into a single offline interactive HTML file & audit Craft Score
+node ~/.deckcraft/bin/deckcraft.js build pitch.md -t keynote-noir -o pitch.html
+node ~/.deckcraft/bin/deckcraft.js lint pitch.html --min-score 95
 ```
 
 ---

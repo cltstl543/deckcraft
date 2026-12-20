@@ -1,6 +1,6 @@
 {
   "name": "deckcraft",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn prompts or Markdown into keynote-grade interactive HTML decks — zero AI slop. 12 curated design systems, anti-slop craft linter, single-file export & universal Agent Skill.",
   "type": "module",
   "bin": {

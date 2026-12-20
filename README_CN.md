@@ -36,32 +36,36 @@
 
 ---
 
-## 30 秒快速上手
+## 10 秒一行命令上手（无需手动 Clone）
 
-### 方式一：作为 Agent Skill 安装给你的 AI 编程助手
+### 方式一：Claude Code 原生插件一行安装
 
 ```bash
-git clone https://github.com/cltstl543/deckcraft.git
-cd deckcraft
-
-# 一键安装到所有主流 Agent（也可单独指定：claude / cursor / codex / antigravity / gemini / project）
-node bin/deckcraft.js install --target all
+claude plugin install deckcraft --marketplace cltstl543/deckcraft
 ```
 
-安装完成后，直接对你的 AI 助手说：
-> *「使用 `deckcraft` skill，把这份产品方案做成 10 页 `swiss-editorial` 风格交互演示文稿，并运行 lint 迭代到 95 分以上。」*
-
-### 方式二：直接用命令行编译和质检
+### 方式二：全平台一键安装（同时配好 Claude Code / Cursor / Codex / Antigravity / Gemini CLI）
 
 ```bash
-# 生成一份示例 Markdown 演示文稿
-node bin/deckcraft.js init pitch.md --theme keynote-noir
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/cltstl543/deckcraft/main/install.sh | sh
 
-# 编译为可离线演示的单文件 HTML
-node bin/deckcraft.js build pitch.md -t keynote-noir -o pitch.html
+# Windows PowerShell
+irm https://raw.githubusercontent.com/cltstl543/deckcraft/main/install.ps1 | iex
+```
 
-# 对任意 HTML 幻灯片执行反 AI 塑料味质检（支持 --json 与 --min-score 门禁）
-node bin/deckcraft.js lint pitch.html --min-score 95
+### 方式三：命令行编译 & 浏览器实时热更新预览
+
+```bash
+# 生成示例 Markdown
+node ~/.deckcraft/bin/deckcraft.js init pitch.md --theme keynote-noir
+
+# 启动零依赖本地热更新预览（改完 Markdown 浏览器自动刷新）
+node ~/.deckcraft/bin/deckcraft.js serve pitch.md --theme swiss-editorial
+
+# 编译离线单文件 HTML 并运行反 AI 塑料味质检
+node ~/.deckcraft/bin/deckcraft.js build pitch.md -t keynote-noir -o pitch.html
+node ~/.deckcraft/bin/deckcraft.js lint pitch.html --min-score 95
 ```
 
 ---

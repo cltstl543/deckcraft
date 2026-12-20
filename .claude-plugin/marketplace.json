@@ -1,0 +1,23 @@
+{
+  "name": "deckcraft",
+  "owner": {
+    "name": "cltstl543",
+    "url": "https://github.com/cltstl543"
+  },
+  "metadata": {
+    "description": "Keynote-grade interactive HTML decks with 12 WCAG-AAA design systems and automated Anti-Slop Craft Linter.",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "deckcraft",
+      "source": "./",
+      "description": "Eliminate purple-gradient AI slide slop with 12 curated design systems and automated 0-100 craft linting.",
+      "version": "1.1.0",
+      "license": "MIT",
+      "skills": [
+        "./skills/deckcraft"
+      ]
+    }
+  ]
+}
